@@ -1,9 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { X, Printer, Download, Mail, Globe, MapPin, CheckCircle2, Linkedin } from 'lucide-react';
+import { X, Download, ExternalLink, FileText, Eye, Mail, Globe, MapPin, Linkedin } from 'lucide-react';
 
 export const ResumeModal = ({ isOpen, onClose }) => {
-  const { personal, skills, experience } = portfolioData;
+  const { personal } = portfolioData;
+  const [viewMode, setViewMode] = useState('pdf'); // 'pdf' | 'html'
+  const pdfUrl = '/resume.pdf';
+  const downloadFileName = 'Mendpara_Dharm_Resume.pdf';
 
   useEffect(() => {
     if (!isOpen) {
@@ -26,10 +29,6 @@ export const ResumeModal = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
     <div
       className="resume-backdrop"
@@ -40,8 +39,8 @@ export const ResumeModal = ({ isOpen, onClose }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px',
-        background: 'rgba(5, 8, 14, 0.85)',
+        padding: '20px',
+        background: 'rgba(5, 8, 14, 0.88)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
       }}
@@ -50,191 +49,374 @@ export const ResumeModal = ({ isOpen, onClose }) => {
       <div
         className="glass-panel resume-container"
         style={{
-          maxWidth: '860px',
+          maxWidth: '960px',
           width: '100%',
-          maxHeight: '92vh',
-          overflowY: 'auto',
+          maxHeight: '94vh',
+          display: 'flex',
+          flexDirection: 'column',
           position: 'relative',
-          padding: '40px',
+          padding: '24px 28px',
           borderRadius: '20px',
           background: 'var(--bg-secondary)',
           color: 'var(--text-primary)',
-          boxShadow: '0 25px 60px rgba(0,0,0,0.7)',
+          boxShadow: '0 25px 60px rgba(0,0,0,0.75), 0 0 40px rgba(6, 182, 212, 0.15)',
+          overflow: 'hidden',
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top bar controls */}
+        {/* Top Header & Actions Bar */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: '28px',
+            flexWrap: 'wrap',
+            gap: '14px',
+            marginBottom: '18px',
             paddingBottom: '16px',
             borderBottom: '1px solid var(--border-glass)',
           }}
           className="no-print"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <button onClick={handlePrint} className="btn btn-primary btn-sm">
-              <Printer size={16} />
-              <span>Print / Save as PDF</span>
-            </button>
-          </div>
-
-          <button
-            onClick={onClose}
-            aria-label="Close resume"
-            style={{
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid var(--border-glass)',
-              borderRadius: '50%',
-              width: '36px',
-              height: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--text-primary)',
-              cursor: 'pointer',
-            }}
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Printable Resume Document */}
-        <div className="resume-sheet">
-          {/* Header */}
-          <div className="resume-header" style={{ marginBottom: '28px', borderBottom: '2px solid var(--border-glass)', paddingBottom: '20px' }}>
-            <h1 style={{ fontSize: '2.2rem', marginBottom: '6px' }}>{personal.name}</h1>
-            <p className="resume-header-title" style={{ fontSize: '1.15rem', color: 'var(--accent-cyan)', fontWeight: 600, marginBottom: '12px' }}>
-              Full Stack Developer (Frontend & Backend)
-            </p>
+          {/* Left Title / Badge */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
-              className="resume-header-contacts"
               style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '10px',
+                background: 'var(--accent-gradient)',
                 display: 'flex',
-                flexWrap: 'wrap',
-                gap: '18px',
-                fontSize: '0.86rem',
-                color: 'var(--text-muted)',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#fff',
               }}
             >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <MapPin size={14} /> {personal.location}
-              </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Mail size={14} /> {personal.email}
-              </span>
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="noreferrer"
-                style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-cyan)', textDecoration: 'none' }}
-              >
-                <Globe size={14} /> github.com/Dharm0101
-              </a>
-              <a
-                href={personal.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-cyan)', textDecoration: 'none' }}
-              >
-                <Linkedin size={14} /> linkedin.com/in/dharm-mendpara
-              </a>
+              <FileText size={20} />
             </div>
-          </div>
-
-          {/* Professional Summary */}
-          <div className="resume-section" style={{ marginBottom: '28px' }}>
-            <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '10px' }}>
-              Professional Summary
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '0.94rem' }}>
-              Passionate Full Stack Developer pursuing BE in AIML (2024–2028) at LJ University, Ahmedabad. Specialized strictly in Frontend and Backend engineering, with proven capability in designing responsive React applications, building scalable Node.js & Express REST APIs, and architecting PostgreSQL and MongoDB databases.
-            </p>
-          </div>
-
-          {/* Education */}
-          <div className="resume-section" style={{ marginBottom: '28px' }}>
-            <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '14px' }}>
-              Education
-            </h3>
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
-                <strong style={{ fontSize: '1.05rem', color: 'var(--text-primary)' }}>
-                  BE in Artificial Intelligence & Machine Learning (AIML)
-                </strong>
-                <span style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)' }}>
-                  2024 - 2028
-                </span>
-              </div>
-              <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                LJ University • Ahmedabad, Gujarat, India
-              </div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                Bachelor of Engineering in Artificial Intelligence & Machine Learning (AIML). Foundational studies in software engineering, database architectures, data structures, and production web systems.
-              </p>
+              <h2 style={{ fontSize: '1.2rem', fontWeight: 700, margin: 0 }}>
+                {personal.name} — Resume
+              </h2>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                Official Resume PDF Document
+              </span>
             </div>
           </div>
 
-          {/* Technical Proficiencies - ONLY Frontend & Backend */}
-          <div className="resume-section" style={{ marginBottom: '28px' }}>
-            <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '14px' }}>
-              Technical Proficiencies (Frontend & Backend Only)
-            </h3>
-            <div className="resume-skills-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-              {skills.categories.map((cat) => (
-                <div key={cat.id} className="resume-skill-box" style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
-                  <strong style={{ fontSize: '0.92rem', color: 'var(--accent-cyan)', display: 'block', marginBottom: '8px' }}>
-                    {cat.name}
-                  </strong>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                    {cat.items.map(i => i.name).join(' • ')}
+          {/* View Mode Switcher + Action Buttons */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {/* View Mode Switcher */}
+            <div
+              style={{
+                display: 'flex',
+                background: 'rgba(255, 255, 255, 0.05)',
+                padding: '4px',
+                borderRadius: '10px',
+                border: '1px solid var(--border-glass)',
+              }}
+            >
+              <button
+                onClick={() => setViewMode('pdf')}
+                style={{
+                  padding: '6px 14px',
+                  fontSize: '0.82rem',
+                  borderRadius: '7px',
+                  background: viewMode === 'pdf' ? 'var(--accent-primary)' : 'transparent',
+                  color: viewMode === 'pdf' ? '#fff' : 'var(--text-muted)',
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  transition: 'all 0.2s ease',
+                  fontWeight: viewMode === 'pdf' ? 600 : 400,
+                }}
+              >
+                <Eye size={14} />
+                <span>PDF Viewer</span>
+              </button>
+              <button
+                onClick={() => setViewMode('html')}
+                style={{
+                  padding: '6px 14px',
+                  fontSize: '0.82rem',
+                  borderRadius: '7px',
+                  background: viewMode === 'html' ? 'var(--accent-primary)' : 'transparent',
+                  color: viewMode === 'html' ? '#fff' : 'var(--text-muted)',
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  transition: 'all 0.2s ease',
+                  fontWeight: viewMode === 'html' ? 600 : 400,
+                }}
+              >
+                <FileText size={14} />
+                <span>Interactive View</span>
+              </button>
+            </div>
+
+            {/* Direct Download PDF Button */}
+            <a
+              href={pdfUrl}
+              download={downloadFileName}
+              className="btn btn-primary btn-sm"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                textDecoration: 'none',
+                background: 'var(--accent-gradient)',
+                fontWeight: 600,
+                boxShadow: '0 4px 14px rgba(6, 182, 212, 0.4)',
+              }}
+            >
+              <Download size={16} />
+              <span>Download PDF</span>
+            </a>
+
+            {/* Open in New Tab Button */}
+            <a
+              href={pdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline btn-sm"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                textDecoration: 'none',
+              }}
+              title="Open PDF in new browser tab"
+            >
+              <ExternalLink size={15} />
+              <span className="hide-mobile">Open PDF</span>
+            </a>
+
+            {/* Close Button */}
+            <button
+              onClick={onClose}
+              aria-label="Close resume"
+              style={{
+                background: 'rgba(255,255,255,0.06)',
+                border: '1px solid var(--border-glass)',
+                borderRadius: '50%',
+                width: '36px',
+                height: '36px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--text-primary)',
+                cursor: 'pointer',
+                marginLeft: '4px',
+              }}
+            >
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+
+        {/* Content Body */}
+        <div style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: '4px' }}>
+          {viewMode === 'pdf' ? (
+            /* Embedded PDF Viewer */
+            <div
+              style={{
+                width: '100%',
+                height: 'calc(94vh - 160px)',
+                minHeight: '520px',
+                borderRadius: '12px',
+                overflow: 'hidden',
+                background: '#1e293b',
+                display: 'flex',
+                flexDirection: 'column',
+                border: '1px solid var(--border-glass)',
+              }}
+            >
+              <iframe
+                src={`${pdfUrl}#view=FitH`}
+                title="Mendpara Dharm Resume PDF"
+                width="100%"
+                height="100%"
+                style={{
+                  border: 'none',
+                  flex: 1,
+                  background: '#ffffff',
+                }}
+              />
+              <div
+                style={{
+                  padding: '12px 18px',
+                  background: 'var(--bg-tertiary)',
+                  borderTop: '1px solid var(--border-glass)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                  fontSize: '0.85rem',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <span>📄 Viewing Mendpara Dharm - Resume.pdf</span>
+                <div style={{ display: 'flex', gap: '14px' }}>
+                  <a
+                    href={pdfUrl}
+                    download={downloadFileName}
+                    style={{
+                      color: 'var(--accent-cyan)',
+                      textDecoration: 'none',
+                      fontWeight: 600,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                    }}
+                  >
+                    <Download size={14} /> Download File
+                  </a>
+                  <a
+                    href={pdfUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      color: 'var(--text-muted)',
+                      textDecoration: 'none',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                    }}
+                  >
+                    <ExternalLink size={14} /> Open Full Screen
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Interactive HTML Resume Document */
+            <div className="resume-sheet" style={{ padding: '10px 10px' }}>
+              {/* Header */}
+              <div className="resume-header" style={{ marginBottom: '28px', borderBottom: '2px solid var(--border-glass)', paddingBottom: '20px' }}>
+                <h1 style={{ fontSize: '2.2rem', marginBottom: '6px' }}>{personal.name}</h1>
+                <p className="resume-header-title" style={{ fontSize: '1.15rem', color: 'var(--accent-cyan)', fontWeight: 600, marginBottom: '12px' }}>
+                  BE IN AIML STUDENT | FULL-STACK & SOFTWARE ENGINEER
+                </p>
+                <div
+                  className="resume-header-contacts"
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '18px',
+                    fontSize: '0.86rem',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <MapPin size={14} /> {personal.location}
+                  </span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Mail size={14} /> {personal.email}
+                  </span>
+                  <a
+                    href={personal.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-cyan)', textDecoration: 'none' }}
+                  >
+                    <Globe size={14} /> github.com/Dharm0101
+                  </a>
+                  <a
+                    href={personal.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-cyan)', textDecoration: 'none' }}
+                  >
+                    <Linkedin size={14} /> linkedin.com/in/dharm-mendpara
+                  </a>
+                </div>
+              </div>
+
+              {/* Professional Summary */}
+              <div className="resume-section" style={{ marginBottom: '28px' }}>
+                <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '10px' }}>
+                  Professional Summary
+                </h3>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '0.94rem' }}>
+                  Engineering undergraduate specializing in Artificial Intelligence & Machine Learning (BE AIML) at LJ University. Skilled in full-stack web development and database engineering using React.js, Node.js, Express.js, PostgreSQL (JSONB), and Python. Seeking a Software Engineering Internship to build scalable web platforms and AI applications.
+                </p>
+              </div>
+
+              {/* Education */}
+              <div className="resume-section" style={{ marginBottom: '28px' }}>
+                <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '14px' }}>
+                  Education
+                </h3>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
+                    <strong style={{ fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+                      LJ University — B.E. in Artificial Intelligence & Machine Learning (AIML)
+                    </strong>
+                    <span style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)' }}>
+                      Expected May 2028 | CGPA: 5.8 / 10.0
+                    </span>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          {/* Featured Full Stack Projects */}
-          <div className="resume-section" style={{ marginBottom: '20px' }}>
-            <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '16px' }}>
-              Featured Engineering Projects
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {portfolioData.projects.map((proj) => (
-                <div key={proj.id} className="resume-project-card" style={{ background: 'rgba(255,255,255,0.02)', padding: '18px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
-                  <div className="resume-project-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
-                    <strong style={{ fontSize: '1.02rem', color: 'var(--text-primary)' }}>{proj.title}</strong>
-                    <div className="no-print" style={{ display: 'flex', gap: '10px', fontSize: '0.82rem' }}>
-                      {proj.liveUrl && (
-                        <a href={proj.liveUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-cyan)', textDecoration: 'none' }}>
-                          Live Demo ↗
-                        </a>
-                      )}
-                      {proj.githubUrl && (
-                        <a href={proj.githubUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-                          GitHub ↗
-                        </a>
-                      )}
+              {/* Technical Skills */}
+              <div className="resume-section" style={{ marginBottom: '28px' }}>
+                <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '14px' }}>
+                  Technical Skills
+                </h3>
+                <div className="resume-skills-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
+                  <div className="resume-skill-box" style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
+                    <strong style={{ fontSize: '0.92rem', color: 'var(--accent-cyan)', display: 'block', marginBottom: '6px' }}>Languages & Core</strong>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>JavaScript (ES6+), Python, SQL, HTML5, CSS3</div>
+                  </div>
+                  <div className="resume-skill-box" style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
+                    <strong style={{ fontSize: '0.92rem', color: 'var(--accent-cyan)', display: 'block', marginBottom: '6px' }}>Frontend</strong>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>React 18, Vite, Redux Toolkit, Recharts, Tailwind CSS, Bootstrap 5, HTML5 Canvas API, jsPDF</div>
+                  </div>
+                  <div className="resume-skill-box" style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
+                    <strong style={{ fontSize: '0.92rem', color: 'var(--accent-cyan)', display: 'block', marginBottom: '6px' }}>Backend & DB</strong>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Node.js, Express.js, Django, REST APIs, PostgreSQL (Hybrid JSONB), MongoDB, SQLite</div>
+                  </div>
+                  <div className="resume-skill-box" style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
+                    <strong style={{ fontSize: '0.92rem', color: 'var(--accent-cyan)', display: 'block', marginBottom: '6px' }}>Tools & Cloud</strong>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Google Drive API v3 (OAuth 2.0), Git, GitHub, Postman, Razorpay API, Cloudinary, Scikit-learn</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Featured Technical Projects */}
+              <div className="resume-section" style={{ marginBottom: '20px' }}>
+                <h3 className="resume-section-title" style={{ fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-primary)', marginBottom: '16px' }}>
+                  Featured Technical Projects
+                </h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  {portfolioData.projects.map((proj) => (
+                    <div key={proj.id} className="resume-project-card" style={{ background: 'rgba(255,255,255,0.02)', padding: '18px', borderRadius: '12px', border: '1px solid var(--border-glass)' }}>
+                      <div className="resume-project-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
+                        <strong style={{ fontSize: '1.02rem', color: 'var(--text-primary)' }}>{proj.title}</strong>
+                      </div>
+                      <div className="resume-project-tech" style={{ fontSize: '0.84rem', color: 'var(--accent-emerald)', marginBottom: '8px', fontFamily: 'var(--font-mono)' }}>
+                        {proj.technologies.join(' • ')}
+                      </div>
+                      <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '8px' }}>
+                        {proj.summary}
+                      </p>
+                      <ul style={{ paddingLeft: '20px', color: 'var(--text-muted)', fontSize: '0.84rem', lineHeight: 1.5 }}>
+                        {proj.features.map((feat, fIdx) => (
+                          <li key={fIdx}>{feat}</li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
-                  <div className="resume-project-tech" style={{ fontSize: '0.84rem', color: 'var(--accent-emerald)', marginBottom: '8px', fontFamily: 'var(--font-mono)' }}>
-                    {proj.technologies.slice(0, 6).join(' | ')}
-                  </div>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '8px' }}>
-                    {proj.summary}
-                  </p>
-                  <ul style={{ paddingLeft: '20px', color: 'var(--text-muted)', fontSize: '0.84rem', lineHeight: 1.5 }}>
-                    {proj.features.slice(0, 2).map((feat, fIdx) => (
-                      <li key={fIdx}>{feat}</li>
-                    ))}
-                  </ul>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
@@ -244,217 +426,12 @@ export const ResumeModal = ({ isOpen, onClose }) => {
             padding: 10px !important;
           }
           .resume-container {
-            padding: 20px 16px !important;
-            max-height: 94vh !important;
+            padding: 16px 14px !important;
+            max-height: 96vh !important;
             border-radius: 14px !important;
           }
-          .resume-skills-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .resume-project-header {
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 6px !important;
-          }
-        }
-        @media print {
-          /* 1. Hide the entire portfolio app except the resume modal */
-          header, nav, main, footer, section, .ambient-glow, .toast-notification, canvas, .no-print {
+          .hide-mobile {
             display: none !important;
-          }
-          
-          .portfolio-app > *:not(.resume-backdrop) {
-            display: none !important;
-          }
-
-          /* 2. Configure page dimensions: Clean A4 portrait */
-          @page {
-            size: A4 portrait;
-            margin: 12mm 14mm;
-          }
-
-          html, body {
-            background: #ffffff !important;
-            color: #0f172a !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            height: auto !important;
-            min-height: auto !important;
-            overflow: visible !important;
-            font-size: 10pt !important;
-            line-height: 1.45 !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-
-          .portfolio-app {
-            min-height: auto !important;
-            height: auto !important;
-            background: transparent !important;
-          }
-
-          /* 3. Neutralize modal overlay for print */
-          .resume-backdrop {
-            position: static !important;
-            inset: auto !important;
-            width: 100% !important;
-            height: auto !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            background: transparent !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            display: block !important;
-          }
-
-          .resume-container {
-            position: static !important;
-            max-width: 100% !important;
-            width: 100% !important;
-            max-height: none !important;
-            height: auto !important;
-            overflow: visible !important;
-            box-shadow: none !important;
-            border: none !important;
-            background: #ffffff !important;
-            color: #0f172a !important;
-            padding: 0 !important;
-            margin: 0 !important;
-          }
-
-          .resume-sheet {
-            color: #0f172a !important;
-            background: #ffffff !important;
-          }
-
-          .resume-sheet * {
-            color: inherit;
-            box-sizing: border-box;
-          }
-
-          /* Header adjustments for print */
-          .resume-header {
-            margin-bottom: 12pt !important;
-            padding-bottom: 8pt !important;
-            border-bottom: 1.5pt solid #cbd5e1 !important;
-          }
-
-          .resume-header h1 {
-            font-size: 20pt !important;
-            font-weight: 800 !important;
-            color: #0f172a !important;
-            margin-bottom: 2pt !important;
-          }
-
-          .resume-header-title {
-            font-size: 11pt !important;
-            font-weight: 700 !important;
-            color: #0284c7 !important;
-            margin-bottom: 4pt !important;
-          }
-
-          .resume-header-contacts {
-            gap: 12pt !important;
-            font-size: 8.5pt !important;
-            color: #475569 !important;
-          }
-
-          .resume-header-contacts * {
-            color: #475569 !important;
-          }
-
-          /* Section Titles */
-          .resume-section-title {
-            font-size: 10pt !important;
-            font-weight: 800 !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.06em !important;
-            color: #0f172a !important;
-            border-bottom: 1pt solid #cbd5e1 !important;
-            padding-bottom: 2pt !important;
-            margin-bottom: 6pt !important;
-            margin-top: 10pt !important;
-          }
-
-          /* Professional Summary & Paragraphs */
-          .resume-section {
-            margin-bottom: 10pt !important;
-            page-break-inside: avoid;
-            break-inside: avoid;
-          }
-
-          .resume-section p {
-            font-size: 9pt !important;
-            color: #334155 !important;
-            line-height: 1.45 !important;
-            margin-bottom: 4pt !important;
-          }
-
-          /* Skills Grid */
-          .resume-skills-grid {
-            display: grid !important;
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 6pt !important;
-          }
-
-          .resume-skill-box {
-            background: #f8fafc !important;
-            border: 1pt solid #e2e8f0 !important;
-            padding: 5pt 8pt !important;
-            border-radius: 4pt !important;
-          }
-
-          .resume-skill-box strong {
-            color: #0369a1 !important;
-            font-size: 9pt !important;
-            margin-bottom: 2pt !important;
-            display: block !important;
-          }
-
-          .resume-skill-box div {
-            color: #334155 !important;
-            font-size: 8.5pt !important;
-            line-height: 1.35 !important;
-          }
-
-          /* Projects Section */
-          .resume-project-card {
-            background: #f8fafc !important;
-            border: 1pt solid #e2e8f0 !important;
-            padding: 6pt 8pt !important;
-            border-radius: 4pt !important;
-            margin-bottom: 6pt !important;
-            page-break-inside: avoid;
-            break-inside: avoid;
-          }
-
-          .resume-project-header strong {
-            font-size: 9.5pt !important;
-            color: #0f172a !important;
-          }
-
-          .resume-project-tech {
-            font-size: 8pt !important;
-            color: #059669 !important;
-            margin-bottom: 3pt !important;
-          }
-
-          .resume-project-card p {
-            font-size: 8.5pt !important;
-            color: #334155 !important;
-            line-height: 1.35 !important;
-            margin-bottom: 3pt !important;
-          }
-
-          .resume-project-card ul {
-            margin: 0 !important;
-            padding-left: 14pt !important;
-            font-size: 8pt !important;
-            color: #475569 !important;
-          }
-
-          .resume-project-card li {
-            margin-bottom: 1.5pt !important;
           }
         }
       `}</style>

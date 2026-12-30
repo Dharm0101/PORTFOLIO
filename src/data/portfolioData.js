@@ -8,7 +8,7 @@ export const portfolioData = {
     role: "Full Stack Developer | Frontend & Backend Specialist",
     tagline: "Specializing in modern Frontend interfaces and scalable Backend systems with React, Node.js, and databases.",
     location: "Ahmedabad, Gujarat, India (Open to Remote / Relocation)",
-    email: "dharmmrndpara@gmail.com",
+    email: "dharmmendpara@gmail.com",
     github: "https://github.com/Dharm0101",
     linkedin: "https://www.linkedin.com/in/dharm-mendpara-1a076b321/",
     twitter: "https://x.com",
@@ -102,19 +102,19 @@ export const portfolioData = {
     },
     {
       id: "brahmani-textile",
-      title: "Billing System of Brahmani Textile",
+      title: "Enterprise Invoicing & Textile Billing Management System (Brahmani Billing)",
       category: "enterprise",
-      tagline: "Comprehensive textile ERP for automated GST invoicing, fabric roll stock inventory, and client ledgers.",
+      tagline: "Full-stack GST-compliant billing platform for textile manufacturing with hybrid PostgreSQL storage, automated Google Drive cloud backup, and real-time analytics.",
       image: projectBrahmaniImg,
       featured: true,
       stats: { invoices: "18k+", gstAccuracy: "100%", latency: "<50ms" },
-      technologies: ["React", "Node.js", "Express", "PostgreSQL", "PDFKit", "Chart.js", "Tailwind CSS"],
-      summary: "An enterprise-grade billing, inventory, and ledger accounting software custom-engineered for Brahmani Textile. Eliminates manual paper registers by digitizing fabric roll meterage, calculating complex multi-tier GST rates, tracking client credit balances, and generating instant printable tax invoices.",
+      technologies: ["React", "Node.js", "Express", "PostgreSQL (JSONB)", "Google Drive API", "Recharts", "OAuth 2.0", "Tailwind CSS"],
+      summary: "Engineered a full-stack GST-compliant billing platform for textile manufacturing, automating tax computation (CGST/SGST/IGST), challans, and dynamic currency conversion. Architected hybrid PostgreSQL database storage combining relational tables for customer master data with schema-less JSONB document storage for high-volume invoice records.",
       features: [
-        "Automated GST-compliant tax invoicing with SGST/CGST breakdown and one-click PDF generation",
-        "Real-time fabric roll inventory tracking categorized by fabric type, meterage, and low-stock alerts",
-        "Customer balance ledger with payment receipt logs and outstanding dues management",
-        "Interactive business analytics dashboard showcasing monthly revenue trends and top fabric demands"
+        "Engineered a full-stack GST-compliant billing platform for textile manufacturing, automating tax computation (CGST/SGST/IGST), challans, and dynamic currency conversion.",
+        "Architected hybrid PostgreSQL database storage combining relational tables for customer master data with schema-less JSONB document storage for high-volume invoice records.",
+        "Built an automated Google Drive API (OAuth 2.0) cloud backup pipeline to stream binary PDF bills offsite alongside a parallel structured local directory redundancy.",
+        "Developed a real-time analytics dashboard using Recharts and SQL aggregation queries to track revenue trends, top customer volumes, and broker performance."
       ],
       liveUrl: "https://example.com/demo/brahmani-textile",
       githubUrl: "https://github.com/dharm-mendpara/brahmani-textile-billing"
@@ -144,7 +144,7 @@ export const portfolioData = {
       achievements: [
         "Built TeeVerse: Heavyweight Streetwear & Graphic Apparel e-commerce platform with real-time order tracking (Live on Vercel).",
         "Engineered DriveHub: Smart vehicle rental marketplace spanning 50+ cities with multi-category fleet search and date booking (Live on Vercel).",
-        "Engineered Brahmani Textile Billing ERP: Automated GST tax invoicing and fabric roll meterage inventory management software."
+        "Engineered Enterprise Invoicing & Textile Billing Management System (Brahmani Billing): Automated GST tax invoicing with hybrid PostgreSQL (JSONB) storage and Google Drive API backups."
       ],
       skills: ["React", "Node.js", "Express", "PostgreSQL", "MongoDB", "Tailwind CSS"]
     }
@@ -162,8 +162,8 @@ export const portfolioData = {
       help: "Available commands:\n  • about     - View bio, education (LJ University), and focus\n  • skills    - List Frontend & Backend tech proficiencies\n  • projects  - Summary of featured full stack projects\n  • contact   - Direct contact channels and social links\n  • hire      - Why collaborate with Dharm Mendpara\n  • theme     - Cycle active color scheme\n  • sudo      - Try if you dare ;)\n  • clear     - Reset the terminal output",
       about: "Dharm Mendpara | Full Stack Developer\nEducation: BE in AIML (2024-2028) from LJ University, Ahmedabad.\nFocus: Modern Frontend Interfaces & Scalable Backend Web Systems.",
       skills: "Core Proficiencies:\n• Frontend: React, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Responsive Design\n• Backend: Node.js, Express.js, RESTful APIs, PostgreSQL, MongoDB, JWT Auth, Git",
-      projects: "Featured Showcase:\n1. TEE VERSE        - Heavyweight Streetwear & Graphic Tees (Live: https://tee-verse-mu.vercel.app/)\n2. Drive Hub        - Smart Vehicle Rental Marketplace (Live: https://drive-rental-mu.vercel.app/)\n3. Brahmani Textile - Enterprise Billing & Inventory ERP System (React/Node/PostgreSQL/PDFKit)",
-      contact: "Direct Channels:\n• Email: dharmmrndpara@gmail.com\n• Location: Ahmedabad, Gujarat, India\n• GitHub: https://github.com/Dharm0101\n• LinkedIn: https://www.linkedin.com/in/dharm-mendpara-1a076b321/",
+      projects: "Featured Showcase:\n1. TEE VERSE        - Heavyweight Streetwear & Graphic Tees (Live: https://tee-verse-mu.vercel.app/)\n2. Drive Hub        - Smart Vehicle Rental Marketplace (Live: https://drive-rental-mu.vercel.app/)\n3. Brahmani Billing  - Enterprise Invoicing & Textile Billing System (React/Node/PostgreSQL JSONB/Google Drive API/Recharts)",
+      contact: "Direct Channels:\n• Email: dharmmendpara@gmail.com\n• Location: Ahmedabad, Gujarat, India\n• GitHub: https://github.com/Dharm0101\n• LinkedIn: https://www.linkedin.com/in/dharm-mendpara-1a076b321/",
       hire: "✨ Why collaborate with Dharm Mendpara?\n✓ Solid foundational knowledge from LJ University\n✓ Proven capacity to build complete frontend & backend web applications\n✓ Relentless drive, curiosity, and rapid execution velocity",
       sudo: "Nice try! Permission denied: User is already operating as root administrator ⚡"
     }
